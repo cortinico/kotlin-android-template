@@ -47,6 +47,7 @@ android {
         abortOnError = true
         disable.add("GradleDependency")
         disable.add("OldTargetApi")
+        disable.add("AndroidGradlePluginVersion")
     }
 }
 
