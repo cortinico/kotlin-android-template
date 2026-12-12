@@ -41,6 +41,7 @@ android {
         disable.add("GradleDependency")
         disable.add("OldTargetApi")
         disable.add("AndroidGradlePluginVersion")
+        disable.add("UsingMaterialAndMaterial3Libraries")
     }
 }
 
