@@ -11,6 +11,7 @@ plugins {
 
 android {
     compileSdk = libs.versions.compile.sdk.version.get().toInt()
+    compileSdkMinor = 1
 
     defaultConfig {
         minSdk = libs.versions.min.sdk.version.get().toInt()
@@ -46,6 +47,8 @@ android {
         warningsAsErrors = true
         abortOnError = true
         disable.add("GradleDependency")
+        disable.add("OldTargetApi")
+        disable.add("AndroidGradlePluginVersion")
     }
 }
 
