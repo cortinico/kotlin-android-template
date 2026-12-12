@@ -11,7 +11,7 @@ plugins {
 
 android {
     compileSdk = libs.versions.compile.sdk.version.get().toInt()
-    compileSdkExtension = 1
+    compileSdkMinor = 1
 
     defaultConfig {
         minSdk = libs.versions.min.sdk.version.get().toInt()
