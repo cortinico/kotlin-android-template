@@ -1,0 +1,169 @@
+StandOff2-Launcher/
+├── index.html          # Главная страница
+├── style.css           # Стили с анимациями
+├── script.js           # Логика кнопки
+├── game/
+│   ├── index.html      # Страница игры
+│   ├── style.css       # Стили игры
+│   └── script.js       # Логика кнопки с фото
+└── assets/
+    └── avatar.png      # Аватарка по умолчанию 
+    <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StandOff 2 Launcher</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>StandOff 2</h1>
+        <button class="start-btn" id="startBtn">Запустить</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    color: white;
+    z-index: 10;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.start-btn {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.start-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+/* Эффект дождя */
+.rain {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.raindrop {
+    position: absolute;
+    background: linear-gradient(to bottom, transparent, rgba(174, 194, 224, 0.8));
+    border-radius: 50%;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+document.getElementById('startBtn').addEventListener('click', () => {
+    // Анимация перехода
+    document.querySelector('.container').style.opacity = '0';
+    setTimeout(() => {
+        window.location.href = 'game/index.html';
+    }, 500);
+});
+
+// Эффект дождя
+function createRain() {
+    const rainContainer = document.createElement('div');
+    rainContainer.className = 'rain';
+    document.body.appendChild(rainContainer);
+
+    for (let i = 0; i < 100; i++) {
+        const drop = document.createElement('div');
+        drop.className = 'raindrop';
+        drop.style.left = Math.random() * 100 + '%';
+        drop.style.width = Math.random() * 3 + 'px';
+        drop.style.height = Math.random() * 20 + 10 + 'px';
+        drop.style.animationDuration = Math.random() * 0.5 + 0.5 + 's';
+        rainContainer.appendChild(drop);
+    }
+}
+
+createRain();
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StandOff 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <button class="cheat-btn" id="cheatBtn">
+            <img src="../assets/avatar.png" alt="Cheat Menu">
+        </button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+body {
+    margin: 0;
+    padding: 0;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.game-container {
+    position: relative;
+}
+
+.cheat-btn {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.cheat-btn:hover {
+    transform: scale(1.1);
+}
+
+.cheat-btn img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+document.getElementById('cheatBtn').addEventListener('click', () => {
+    alert("Читы активированы!");
+    // Здесь можно добавить логику для активации читов
+});
